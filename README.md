@@ -1,5 +1,9 @@
 # Laboratorio M3 · GRE sobre IPsec con IKEv2 y OSPF
 
+![Portada del proyecto final de Seguridad de Redes](imagenes/portada.jpg)
+
+[Repositorio del proyecto en GitHub](https://github.com/adrianmagallanes/Laboratorio-M3-GRE-IPsec-OSPF-20252139)
+
 [Ver el video demostrativo del proyecto final en YouTube](https://youtu.be/3c_Lfa8GaVw)
 
 **Autor:** Adrian Magallanes · **Matrícula:** 2025-2139 · **Asignatura:** Seguridad de Redes · **Entorno:** GNS3

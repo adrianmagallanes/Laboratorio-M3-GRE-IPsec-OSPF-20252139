@@ -1,0 +1,19 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:3915 bytes:625579
+  eth                                    frames:3915 bytes:625579
+    loop                                 frames:409 bytes:24540
+      data                               frames:409 bytes:24540
+    ip                                   frames:3428 bytes:574245
+      icmp                               frames:54 bytes:5416
+      udp                                frames:162 bytes:22165
+        snmp                             frames:130 bytes:13285
+        isakmp                           frames:32 bytes:8880
+      esp                                frames:3212 bytes:546664
+    llc                                  frames:71 bytes:26255
+      cdp                                frames:71 bytes:26255
+    data                                 frames:7 bytes:539
+===================================================================

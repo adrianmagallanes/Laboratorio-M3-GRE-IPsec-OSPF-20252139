@@ -49,11 +49,11 @@ El ISP solo conoce los dos enlaces WAN conectados directamente. No tiene rutas h
 
 ![Interfaces y tabla de rutas reales del ISP](imagenes/02-isp.svg)
 
-![Rutas del ISP](imagenes/originales/210817.png)
+![Rutas del ISP](imagenes/210817.png)
 
 ![Pruebas reales de conectividad WAN e inter-VLAN](imagenes/03-conectividad.svg)
 
-![Ping desde Ubuntu](imagenes/originales/193944.png)
+![Ping desde Ubuntu](imagenes/193944.png)
 
 ### 2. VLAN, troncal y router-on-a-stick
 
@@ -67,7 +67,7 @@ Sede-A entrega direcciones de `10.21.39.0/26` y `10.21.39.64/26`, con gateways `
 
 ![Subinterfaces y concesiones DHCP activas](imagenes/05-dhcp.svg)
 
-![Concesiones DHCP](imagenes/originales/194001.png)
+![Concesiones DHCP](imagenes/194001.png)
 
 ### 4. Túnel GRE protegido
 
@@ -75,7 +75,7 @@ Tunnel0 conecta `10.21.39.193/30` con `10.21.39.194/30`. Sus extremos WAN son `1
 
 ![Salida real del túnel GRE y su protección IPsec](imagenes/06-gre.svg)
 
-![Configuración inicial de Tunnel0](imagenes/originales/204755.png)
+![Configuración inicial de Tunnel0](imagenes/204755.png)
 
 ### 5. IKEv2 e IPsec
 
@@ -91,13 +91,13 @@ Se usa el proceso **2139**, área **0**, router IDs `1.1.1.1` y `2.2.2.2`, tipo 
 
 ![Vecinos FULL y rutas OSPF de ambas sedes](imagenes/09-ospf-rutas.svg)
 
-![Caída del túnel y pérdida de la vecindad OSPF](imagenes/originales/210620.png)
+![Caída del túnel y pérdida de la vecindad OSPF](imagenes/210620.png)
 
-![Recuperación de la vecindad FULL y las rutas](imagenes/originales/210701.png)
+![Recuperación de la vecindad FULL y las rutas](imagenes/210701.png)
 
 ![Autenticación message-digest habilitada en Tunnel0](imagenes/10-ospf-autenticacion.svg)
 
-![Autenticación OSPF en Sede A](imagenes/originales/210449.png)
+![Autenticación OSPF en Sede A](imagenes/210449.png)
 
 ### 7. Comunicación entre sedes
 
@@ -105,7 +105,7 @@ Desde el gateway de la LAN B (`10.21.39.129`) se hicieron pings a los clientes `
 
 ![Pruebas reales desde la sede B hacia ambos clientes de la sede A](imagenes/11-entre-sedes.svg)
 
-![Ping desde Kali a las dos VLAN](imagenes/originales/210540.png)
+![Ping desde Kali a las dos VLAN](imagenes/210540.png)
 
 ### 8. NAT con exclusión del tráfico privado
 
@@ -113,7 +113,7 @@ Cada sede tiene PAT sobre su interfaz WAN. Las ACL `NAT-SEDE-A` y `NAT-SEDE-B` e
 
 ![ACL de exclusión y traducciones NAT observadas](imagenes/12-nat.svg)
 
-![Traducción NAT en Sede A](imagenes/originales/204030.png)
+![Traducción NAT en Sede A](imagenes/204030.png)
 
 ### 9. Tráfico ESP en el enlace WAN
 
@@ -121,7 +121,7 @@ Se analizó la captura real del enlace ISP Fa0/0 ↔ Sede-A Fa0/0 con TShark. El
 
 ![Análisis de protocolos y muestra de paquetes ESP de la captura real](imagenes/13-wan-esp.svg)
 
-![Tráfico WAN capturado en Wireshark](imagenes/originales/210105.png)
+![Tráfico WAN capturado en Wireshark](imagenes/210105.png)
 
 ## Configuraciones por equipo
 

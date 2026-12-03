@@ -1,0 +1,10 @@
+# Archivos locales y maquinas virtuales
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.image
+*.qcow2
+*.vmdk
+*.iso
+.env

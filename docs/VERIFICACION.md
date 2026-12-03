@@ -72,7 +72,7 @@ tshark -r captura-wan.pcap -Y esp -T fields -e frame.number -e ip.src -e ip.dst 
 
 ## Alcance y reproducción
 
-Las comprobaciones actuales no repitieron una caída del túnel ni cambiaron claves para forzar errores. Tampoco se presenta como verificado el acceso completo a Internet ni una prueba nueva entre las consolas de dos PCs. PC-3 se identifica como 10.21.39.130 mediante ARP y NAT; su máscara y gateway se indican como los previstos por el diseño, sin afirmar que se exportó la configuración del sistema operativo.
+Las comprobaciones actuales no repitieron una caída del túnel ni cambiaron claves para forzar errores. Tampoco se presenta como verificado el acceso completo a Internet ni una prueba nueva entre las consolas de dos PCs. La captura de eth0 en Kali confirma 10.21.39.130/26 y el traceroute a Ubuntu muestra 10.21.39.129 como primer salto. La captura ICMP de Sede-B complementa las traducciones UDP del JSON.
 
 La captura WAN se inició antes de las consultas en vivo y contiene sesiones anteriores. Los SPI de la muestra no tienen que coincidir con las SA posteriores. La captura completa también contiene tráfico de gestión; se publican las estadísticas guardadas del análisis y una muestra ESP, no el archivo original completo.
 

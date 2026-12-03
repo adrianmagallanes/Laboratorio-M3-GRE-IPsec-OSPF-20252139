@@ -34,9 +34,11 @@ La sede A utiliza un router Cisco c7200, un switch IOSvL2 y dos clientes Ubuntu.
 | SW-A-2139 | Gi0/0 | Troncal VLAN 10 y 20 | No aplica | Sin IP de gestión configurada |
 | PC-USUARIOS-1 | Gi0/1 del switch, VLAN 10 | 10.21.39.10/26, DHCP | 255.255.255.192 | 10.21.39.1 |
 | PC-USUARIOS-2 | Gi0/2 del switch, VLAN 20 | 10.21.39.74/26, DHCP | 255.255.255.192 | 10.21.39.65 |
-| PC-3, Kali Linux | LAN B | 10.21.39.130, observado en ARP/NAT | Segmento diseñado /26 | Gateway previsto 10.21.39.129 |
+| PC-3, Kali Linux | LAN B | 10.21.39.130/26 en eth0 | 255.255.255.192 | 10.21.39.129, primer salto observado |
 
-La dirección de PC-3 se confirmó desde el router mediante ARP y NAT; la máscara y el gateway de su sistema operativo no se volvieron a consultar durante esta exportación.
+Kali muestra `10.21.39.130/26` en `eth0` y recibe cuatro respuestas de `10.21.39.129`. El traceroute de la sección 7 identifica ese router como primer salto hacia Ubuntu.
+
+![Dirección y prefijo de eth0 en Kali y ping al router](imagenes/kali-eth0.png)
 
 | Segmento | Red | Hosts utilizables | Broadcast |
 |---|---|---|---|
@@ -111,13 +113,17 @@ Desde el gateway de la LAN B (`10.21.39.129`) se hicieron pings a los clientes `
 
 ![Pruebas reales desde la sede B hacia ambos clientes de la sede A](imagenes/11-entre-sedes.svg)
 
-![Ping desde Kali a las dos VLAN](imagenes/210540.png)
+![Ping y traceroute desde Kali hacia Ubuntu en la VLAN 10](imagenes/210540.png)
 
 ### 8. NAT con exclusión del tráfico privado
 
 Cada sede tiene PAT sobre su interfaz WAN. Las ACL `NAT-SEDE-A` y `NAT-SEDE-B` excluyen el tráfico entre las redes privadas y permiten traducir los demás destinos. El `deny` de estas ACL evita la traducción; no bloquea por sí mismo el tráfico. Se observaron coincidencias en la exclusión de A y traducciones de `10.21.39.130` a `203.0.113.2` en B. La existencia de traducciones no demuestra acceso completo a Internet; el ISP de esta topología es simulado.
 
 ![ACL de exclusión y traducciones NAT observadas](imagenes/12-nat.svg)
+
+La captura de Sede-B muestra la traducción ICMP de `10.21.39.130` a `203.0.113.2` para el ping a `198.51.100.1`. El registro JSON también conserva traducciones UDP al puerto 53.
+
+![Traducción ICMP en Sede-B](imagenes/nat-icmp-sede-b.png)
 
 ![Traducción NAT en Sede A](imagenes/204030.png)
 
